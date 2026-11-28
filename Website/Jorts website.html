@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RT Jorts</title>
+  <link rel="stylesheet" href="CSS.css">
+  <script src="Cart.js" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="logo-wordmark" href="#">RT</a>
+  </header>
+
+  <main>
+    <h1>Products</h1>
+
+    <section class="product-grid" aria-label="Products">
+      <article class="product-card" data-product-id="classic-blue"
+               data-product-name="Classic Blue Jorts" data-price="25000"
+               data-sold-out="true">
+        <img src="images/classic-blue.jpg" alt="Classic blue denim jorts">
+        <h2>Classic Blue Jorts</h2>
+        <p><del>₦30,000.00</del> <strong>₦25,000.00</strong></p>
+        <div class="size-picker">
+  <div class="size-heading">
+    <label for="size-classic-blue">Size</label>
+    <output class="size-value" aria-live="polite">Medium</output>
+  </div>
+  <input id="size-classic-blue" class="size-slider"
+         type="range" min="0" max="2" step="1" value="1">
+  <div class="size-labels" aria-hidden="true">
+    <span>Small</span><span>Medium</span><span>Large</span>
+  </div>
+</div>
+        <button class="add-to-cart" type="button">Add to cart</button>
+      </article>
+
+      <article class="product-card" data-product-id="black-denim"
+               data-product-name="Black Denim Jorts" data-price="25500"
+               data-sold-out="true">
+        <img src="images/black-denim.jpg" alt="Black denim jorts">
+        <h2>Black Denim Jorts</h2>
+        <p><del>₦32,500.00</del> <strong>₦25,500.00</strong></p>
+        <div class="size-picker">
+  <div class="size-heading">
+    <label for="size-black-denim">Size</label>
+    <output class="size-value" aria-live="polite">Medium</output>
+  </div>
+  <input id="size-black-denim" class="size-slider"
+         type="range" min="0" max="2" step="1" value="1">
+  <div class="size-labels" aria-hidden="true">
+    <span>Small</span><span>Medium</span><span>Large</span>
+  </div>
+</div>
+        <button class="add-to-cart" type="button">Add to cart</button>
+      </article>
+
+      <article class="product-card" data-product-id="light-wash"
+               data-product-name="Light Wash Jorts" data-price="25000"
+               data-sold-out="false">
+        <img src="images/light-wash.jpg" alt="Light-wash denim jorts">
+        <h2>Light Wash Jorts</h2>
+        <p><del>₦30,500.00</del> <strong>₦25,000.00</strong></p>
+        <div class="size-picker">
+  <div class="size-heading">
+    <label for="size-light-wash">Size</label>
+    <output class="size-value" aria-live="polite">Medium</output>
+  </div>
+  <input id="size-light-wash" class="size-slider"
+         type="range" min="0" max="2" step="1" value="1">
+  <div class="size-labels" aria-hidden="true">
+    <span>Small</span><span>Medium</span><span>Large</span>
+  </div>
+</div>
+        <button class="add-to-cart" type="button">Add to cart</button>
+      </article>
+    </section>
+
+    <section class="cart" aria-labelledby="cart-heading">
+      <h2 id="cart-heading">Your Cart (<span id="cart-count">0</span>)</h2>
+      <p id="cart-empty">Your cart is empty.</p>
+      <ul id="cart-items"></ul>
+      <p>Total: <strong id="cart-total">₦0.00</strong></p>
+      <p id="cart-status" aria-live="polite"></p>
+      
+
+<button id="checkout-start" type="button" aria-controls="checkout-details">
+  Proceed to checkout
+</button>
+
+<div id="checkout-details" hidden>
+  <form id="checkout-form">
+    <label>
+      Full name
+      <input name="name" autocomplete="name" required>
+    </label>
+
+    <label>
+      Email
+      <input name="email" type="email" autocomplete="email" required>
+    </label>
+
+    <label>
+      Phone
+      <input name="phone" type="tel" autocomplete="tel" required>
+    </label>
+
+    <label>
+      Delivery address
+      <textarea name="address" autocomplete="street-address" required></textarea>
+    </label>
+
+    <button type="submit">Prepare order email</button>
+  </form>
+
+ <p>Amount due: <strong id="checkout-total">₦0.00</strong></p>
+  <h3>Bank transfer details</h3>
+  <p>Bank: WEMA BANK</p>
+  <p>Account name: Placeholder</p>
+  <p>Account number: Placeholder</p>
+  <p>Your order is pending until transfer is verified.</p>
+  <p>Verification will be sent to your email once the transfer is confirmed.</p>
+</div>
+    </section>
+      
+  </main>
+  <footer class="site-footer">
+  <h2>Contact</h2>
+  <p>Questions about an order? Email us:</p>
+  <address>
+    <a href="mailto:rtjorts@gmail.com">rtjorts@gmail.com</a>
+  </address>
+</footer>
+</body>
+</html>
