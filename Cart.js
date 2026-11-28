@@ -156,11 +156,51 @@ checkoutStart.addEventListener("click", () => {
   checkoutForm.querySelector('input[name="name"]').focus();
 });
 
+const fieldErrors = {
+  name: "Please enter your full name.",
+  email: "Please enter a valid email address.",
+  phone: "Please enter your phone number.",
+  address: "Please enter your delivery address."
+};
+
+function validateCheckoutField(field) {
+  const errorElement = document.querySelector(`#${field.name}-error`);
+  const value = field.value.trim();
+  let message = "";
+
+  if (!value) {
+    message = fieldErrors[field.name];
+  } else if (field.type === "email" && !field.validity.valid) {
+    message = fieldErrors.email;
+  }
+
+  field.setAttribute("aria-invalid", message ? "true" : "false");
+  if (errorElement) {
+    errorElement.textContent = message;
+  }
+
+  return !message;
+}
+
+checkoutForm.querySelectorAll("input, textarea").forEach((field) => {
+  field.addEventListener("input", () => validateCheckoutField(field));
+  field.addEventListener("blur", () => validateCheckoutField(field));
+});
+
 checkoutForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   if (cart.size === 0) {
     cartStatus.textContent = "Add an item to your cart before checking out.";
+    return;
+  }
+
+  const fields = [...checkoutForm.querySelectorAll("input, textarea")];
+  const invalidFields = fields.filter((field) => !validateCheckoutField(field));
+
+  if (invalidFields.length > 0) {
+    cartStatus.textContent = "Please complete the highlighted checkout fields.";
+    invalidFields[0].focus();
     return;
   }
 

@@ -193,6 +193,19 @@ textarea:focus-visible {
   resize: vertical;
 }
 
+#checkout-form input[aria-invalid="true"],
+#checkout-form textarea[aria-invalid="true"] {
+  border-color: #ff6868;
+  box-shadow: 0 0 0 1px #ff6868;
+}
+
+.field-error {
+  min-height: 1.2em;
+  color: #ff8585;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 #checkout-form button {
   justify-self: start;
 }

@@ -90,25 +90,29 @@
 </button>
 
 <div id="checkout-details" hidden>
-  <form id="checkout-form">
+  <form id="checkout-form" novalidate>
     <label>
       Full name
-      <input name="name" autocomplete="name" required>
+      <input name="name" autocomplete="name" aria-describedby="name-error" required>
+      <span id="name-error" class="field-error" role="alert"></span>
     </label>
 
     <label>
       Email
-      <input name="email" type="email" autocomplete="email" required>
+      <input name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+      <span id="email-error" class="field-error" role="alert"></span>
     </label>
 
     <label>
       Phone
-      <input name="phone" type="tel" autocomplete="tel" required>
+      <input name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error" required>
+      <span id="phone-error" class="field-error" role="alert"></span>
     </label>
 
     <label>
       Delivery address
-      <textarea name="address" autocomplete="street-address" required></textarea>
+      <textarea name="address" autocomplete="street-address" aria-describedby="address-error" required></textarea>
+      <span id="address-error" class="field-error" role="alert"></span>
     </label>
 
     <button type="submit">Prepare order email</button>
