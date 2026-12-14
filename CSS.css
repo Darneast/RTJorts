@@ -61,6 +61,14 @@ main {
   color: white;
 }
 
+.shipping-note {
+  margin-bottom: 12px;
+  color: #ff9a9a;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .logo-wordmark {
   color: var(--accent);
   font-size: 1.7rem;
