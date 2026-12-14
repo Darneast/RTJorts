@@ -1,10 +1,14 @@
 const sizes = ["Small", "Medium", "Large"];
 const productGrid = document.querySelector(".product-grid");
 const productCards = [...productGrid.querySelectorAll(".product-card")];
+const getStockCount = (product) => {
+  const stockCount = Number(product.dataset.stock);
+  return Number.isInteger(stockCount) && stockCount > 0 ? stockCount : 0;
+};
 
 const soldOutProductIds = new Set(
   productCards
-    .filter((product) => product.dataset.soldOut === "true")
+    .filter((product) => getStockCount(product) === 0)
     .map((product) => product.dataset.productId)
 );
 
@@ -153,7 +157,13 @@ function renderFormerPurchases() {
 renderFormerPurchases();
 
 for (const product of productCards) {
-  if (product.dataset.soldOut !== "true") continue;
+  const stockCount = getStockCount(product);
+  const stockStatus = product.querySelector(".stock-status");
+
+  stockStatus.textContent = `In stock: ${stockCount}`;
+  stockStatus.dataset.inStock = String(stockCount > 0);
+
+  if (stockCount > 0) continue;
 
   const button = product.querySelector(".add-to-cart");
   const slider = product.querySelector(".size-slider");
@@ -186,7 +196,7 @@ productGrid.addEventListener("click", (event) => {
 
   const product = button.closest(".product-card");
 
-  if (product.dataset.soldOut === "true") {
+  if (getStockCount(product) === 0) {
     cartStatus.textContent = `${product.dataset.productName} is sold out.`;
     return;
   }

@@ -127,6 +127,16 @@ h1 {
   font-weight: 700;
 }
 
+.product-card .stock-status {
+  margin: 0 0 16px;
+  color: #ff9a9a;
+  font-size: 0.9rem;
+}
+
+.product-card .stock-status[data-in-stock="true"] {
+  color: #9ce6a2;
+}
+
 button {
   padding: 11px 16px;
   border: 0;
