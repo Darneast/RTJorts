@@ -100,7 +100,8 @@ button:hover {
 
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+summary:focus-visible {
   outline: 3px solid #ff9a9a;
   outline-offset: 2px;
 }
@@ -117,8 +118,26 @@ textarea:focus-visible {
   background: var(--surface);
 }
 
-.cart h2 {
+.cart > summary {
   margin-bottom: 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart:not([open]) > summary {
+  margin-bottom: 0;
+}
+
+.product-section {
+  margin-bottom: 36px;
+}
+
+.product-section > summary {
+  margin-bottom: 20px;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  cursor: pointer;
 }
 
 #cart-items {

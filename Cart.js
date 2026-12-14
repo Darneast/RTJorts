@@ -133,6 +133,7 @@ productGrid.addEventListener("click", (event) => {
   cartStatus.textContent =
     `${product.dataset.productName}, size ${size}, added to cart.`;
   renderCart();
+  cartSection.open = true;
 });
 
 function renderCart() {
@@ -292,6 +293,7 @@ checkoutForm.addEventListener("submit", (event) => {
   checkoutStart.hidden = false;
   cartSection.hidden = true;
   renderFormerPurchases();
+  formerPurchases.open = true;
 
   cartStatus.textContent = "Your email draft is opening. Send it to submit the order.";
   window.location.href = `mailto:rtjorts@gmail.com?${params}`;

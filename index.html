@@ -13,17 +13,11 @@
   </header>
 
   <main>
-    <h1>Products</h1>
+    <h1>RT Jorts</h1>
 
-    <details id="former-purchases" class="former-purchases">
-      <summary id="former-purchases-heading">Former purchases</summary>
-      <div class="former-purchases-content">
-        <p id="former-purchases-empty">No former purchases yet.</p>
-        <ul id="former-purchases-list"></ul>
-      </div>
-    </details>
-
-    <section class="product-grid" aria-label="Products">
+    <details id="products-section" class="product-section" open>
+      <summary id="products-heading">Products</summary>
+      <section class="product-grid" aria-labelledby="products-heading">
       <article class="product-card" data-product-id="classic-blue"
                data-product-name="Classic Blue Jorts" data-price="25000"
                data-sold-out="false">
@@ -83,10 +77,11 @@
 </div>
         <button class="add-to-cart" type="button">Add to cart</button>
       </article>
-    </section>
+      </section>
+    </details>
 
-    <section id="cart-section" class="cart" aria-labelledby="cart-heading">
-      <h2 id="cart-heading">Your Cart (<span id="cart-count">0</span>)</h2>
+    <details id="cart-section" class="cart">
+      <summary id="cart-heading">Your Cart (<span id="cart-count">0</span>)</summary>
       <p id="cart-empty">Your cart is empty.</p>
       <ul id="cart-items"></ul>
       <p>Total: <strong id="cart-total">₦0.00</strong></p>
@@ -134,7 +129,15 @@
   <p>Your order is pending until transfer is verified.</p>
   <p>Verification will be sent to your email once the transfer is confirmed.</p>
 </div>
-    </section>
+    </details>
+
+    <details id="former-purchases" class="former-purchases">
+      <summary id="former-purchases-heading">Former purchases</summary>
+      <div class="former-purchases-content">
+        <p id="former-purchases-empty">No former purchases yet.</p>
+        <ul id="former-purchases-list"></ul>
+      </div>
+    </details>
 
   </main>
   <footer class="site-footer">
