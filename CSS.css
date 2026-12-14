@@ -241,26 +241,32 @@ textarea:focus-visible {
 }
 
 .former-purchases {
-  margin-top: 36px;
-  padding: 24px;
+  margin: 16px 0 24px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
 }
 
-.former-purchases h2 {
-  margin-bottom: 12px;
+.former-purchases summary {
+  padding: 12px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.former-purchases-content {
+  padding: 0 16px 16px;
+  color: var(--muted);
 }
 
 #former-purchases-list {
   display: grid;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 8px;
+  margin-top: 8px;
   list-style: none;
 }
 
 #former-purchases-list li {
-  padding: 12px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--border);
 }
 

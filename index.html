@@ -15,11 +15,13 @@
   <main>
     <h1>Products</h1>
 
-    <section id="former-purchases" class="former-purchases" aria-labelledby="former-purchases-heading">
-      <h2 id="former-purchases-heading">Former purchases</h2>
-      <p id="former-purchases-empty">No former purchases yet.</p>
-      <ul id="former-purchases-list"></ul>
-    </section>
+    <details id="former-purchases" class="former-purchases">
+      <summary id="former-purchases-heading">Former purchases</summary>
+      <div class="former-purchases-content">
+        <p id="former-purchases-empty">No former purchases yet.</p>
+        <ul id="former-purchases-list"></ul>
+      </div>
+    </details>
 
     <section class="product-grid" aria-label="Products">
       <article class="product-card" data-product-id="classic-blue"
