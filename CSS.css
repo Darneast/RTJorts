@@ -31,7 +31,34 @@ main {
 }
 
 .top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   padding: 12px 0 40px;
+}
+
+.section-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-nav button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+.section-nav button:hover {
+  background: var(--surface);
+}
+
+.section-nav button[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
 }
 
 .logo-wordmark {
@@ -50,7 +77,11 @@ h1 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
-  margin-bottom: 36px;
+}
+
+.panel-heading {
+  margin-bottom: 16px;
+  font-size: clamp(1.6rem, 3vw, 2rem);
 }
 
 .product-card {
@@ -116,28 +147,6 @@ summary:focus-visible {
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
-}
-
-.cart > summary {
-  margin-bottom: 12px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.cart:not([open]) > summary {
-  margin-bottom: 0;
-}
-
-.product-section {
-  margin-bottom: 36px;
-}
-
-.product-section > summary {
-  margin-bottom: 20px;
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  font-weight: 800;
-  cursor: pointer;
 }
 
 #cart-items {
@@ -254,8 +263,7 @@ summary:focus-visible {
   font-size: 1.2rem;
 }
 
-#cart-section[hidden],
-#former-purchases[hidden] {
+.page-panel[hidden] {
   display: none;
 }
 
@@ -266,15 +274,8 @@ summary:focus-visible {
   background: var(--surface);
 }
 
-.former-purchases summary {
-  padding: 12px 16px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.former-purchases-content {
-  padding: 0 16px 16px;
-  color: var(--muted);
+.former-purchases h2 {
+  margin-bottom: 12px;
 }
 
 #former-purchases-list {
@@ -299,7 +300,18 @@ summary:focus-visible {
   }
 
   .top-bar {
+    flex-wrap: wrap;
     padding-bottom: 28px;
+  }
+
+  .section-nav {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .section-nav button {
+    padding: 7px 8px;
+    font-size: 0.85rem;
   }
 
   .cart {

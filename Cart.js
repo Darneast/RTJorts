@@ -34,10 +34,32 @@ const cartStatus = document.querySelector("#cart-status");
 const checkoutForm = document.querySelector("#checkout-form");
 const checkoutStart = document.querySelector("#checkout-start");
 const checkoutDetails = document.querySelector("#checkout-details");
-const cartSection = document.querySelector("#cart-section");
 const formerPurchases = document.querySelector("#former-purchases");
 const formerPurchasesList = document.querySelector("#former-purchases-list");
 const formerPurchasesEmpty = document.querySelector("#former-purchases-empty");
+const cartNavCount = document.querySelector("#cart-nav-count");
+const navButtons = [...document.querySelectorAll(".section-nav button")];
+const pagePanels = [...document.querySelectorAll(".page-panel")];
+
+function showPanel(panelId) {
+  for (const panel of pagePanels) {
+    panel.hidden = panel.id !== panelId;
+  }
+
+  for (const button of navButtons) {
+    if (button.dataset.panel === panelId) {
+      button.setAttribute("aria-current", "page");
+    } else {
+      button.removeAttribute("aria-current");
+    }
+  }
+}
+
+for (const button of navButtons) {
+  button.addEventListener("click", () => showPanel(button.dataset.panel));
+}
+
+showPanel("products-panel");
 
 const formatPrice = new Intl.NumberFormat("en-NG", {
   style: "currency",
@@ -133,7 +155,7 @@ productGrid.addEventListener("click", (event) => {
   cartStatus.textContent =
     `${product.dataset.productName}, size ${size}, added to cart.`;
   renderCart();
-  cartSection.open = true;
+  showPanel("cart-section");
 });
 
 function renderCart() {
@@ -169,6 +191,7 @@ function renderCart() {
   }
 
   cartCount.textContent = String(count);
+  cartNavCount.textContent = String(count);
   cartTotal.textContent = formatPrice.format(total);
   checkoutTotal.textContent = formatPrice.format(total);
   cartEmpty.hidden = cart.size > 0;
@@ -291,9 +314,8 @@ checkoutForm.addEventListener("submit", (event) => {
   renderCart();
   checkoutDetails.hidden = true;
   checkoutStart.hidden = false;
-  cartSection.hidden = true;
   renderFormerPurchases();
-  formerPurchases.open = true;
+  showPanel("former-purchases");
 
   cartStatus.textContent = "Your email draft is opening. Send it to submit the order.";
   window.location.href = `mailto:rtjorts@gmail.com?${params}`;

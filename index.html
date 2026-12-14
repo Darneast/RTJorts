@@ -10,13 +10,21 @@
 <body>
   <header class="top-bar">
     <a class="logo-wordmark" href="#">RT</a>
+    <nav class="section-nav" aria-label="Main sections">
+      <button class="nav-button" type="button" data-panel="products-panel"
+              aria-controls="products-panel" aria-current="page">Products</button>
+      <button class="nav-button" type="button" data-panel="cart-section"
+              aria-controls="cart-section">Cart (<span id="cart-nav-count">0</span>)</button>
+      <button class="nav-button" type="button" data-panel="former-purchases"
+              aria-controls="former-purchases">Former purchases</button>
+    </nav>
   </header>
 
   <main>
     <h1>RT Jorts</h1>
 
-    <details id="products-section" class="product-section" open>
-      <summary id="products-heading">Products</summary>
+    <section id="products-panel" class="page-panel" aria-labelledby="products-heading">
+      <h2 id="products-heading" class="panel-heading">Products</h2>
       <section class="product-grid" aria-labelledby="products-heading">
       <article class="product-card" data-product-id="classic-blue"
                data-product-name="Classic Blue Jorts" data-price="25000"
@@ -78,10 +86,10 @@
         <button class="add-to-cart" type="button">Add to cart</button>
       </article>
       </section>
-    </details>
+    </section>
 
-    <details id="cart-section" class="cart">
-      <summary id="cart-heading">Your Cart (<span id="cart-count">0</span>)</summary>
+    <section id="cart-section" class="cart page-panel" aria-labelledby="cart-heading" hidden>
+      <h2 id="cart-heading">Your Cart (<span id="cart-count">0</span>)</h2>
       <p id="cart-empty">Your cart is empty.</p>
       <ul id="cart-items"></ul>
       <p>Total: <strong id="cart-total">₦0.00</strong></p>
@@ -129,15 +137,14 @@
   <p>Your order is pending until transfer is verified.</p>
   <p>Verification will be sent to your email once the transfer is confirmed.</p>
 </div>
-    </details>
+    </section>
 
-    <details id="former-purchases" class="former-purchases">
-      <summary id="former-purchases-heading">Former purchases</summary>
-      <div class="former-purchases-content">
-        <p id="former-purchases-empty">No former purchases yet.</p>
-        <ul id="former-purchases-list"></ul>
-      </div>
-    </details>
+    <section id="former-purchases" class="former-purchases page-panel"
+             aria-labelledby="former-purchases-heading" hidden>
+      <h2 id="former-purchases-heading">Former purchases</h2>
+      <p id="former-purchases-empty">No former purchases yet.</p>
+      <ul id="former-purchases-list"></ul>
+    </section>
 
   </main>
   <footer class="site-footer">
