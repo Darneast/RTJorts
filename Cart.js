@@ -59,6 +59,10 @@ for (const button of navButtons) {
   button.addEventListener("click", () => showPanel(button.dataset.panel));
 }
 
+document.querySelector(".site-title").addEventListener("click", () => {
+  showPanel("products-panel");
+});
+
 showPanel("products-panel");
 
 const formatPrice = new Intl.NumberFormat("en-NG", {

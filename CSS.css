@@ -70,28 +70,20 @@ main {
   white-space: nowrap;
 }
 
-.logo-wordmark {
-  display: inline-flex;
-  width: 80px;
-  height: 40px;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.logo-mark {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 h1 {
   margin-bottom: 20px;
   font-size: clamp(1.8rem, 4vw, 2.5rem);
 }
 
 .site-title {
+  display: block;
   color: var(--accent);
   font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .product-grid {
