@@ -130,10 +130,16 @@
 
     <div class="checkout-actions">
       <button id="send-order-sms" type="button">Open SMS draft</button>
-      <button type="submit">Create checkout email</button>
+      <button id="create-order-email" type="submit">Create checkout email</button>
     </div>
     <p class="checkout-hint">Review the message in your messaging app and tap send to place the order.</p>
   </form>
+
+  <div id="order-confirmation" class="order-confirmation" hidden>
+    <p>After sending your order, return here and confirm below.</p>
+    <a id="order-draft-link" href="#" target="_blank" rel="noopener"></a>
+    <button id="confirm-order" type="button">I have sent my order</button>
+  </div>
 
  <p>Amount due: <strong id="checkout-total">₦0.00</strong></p>
   <h3>Bank transfer details</h3>

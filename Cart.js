@@ -35,6 +35,9 @@ const checkoutForm = document.querySelector("#checkout-form");
 const checkoutStart = document.querySelector("#checkout-start");
 const checkoutDetails = document.querySelector("#checkout-details");
 const sendOrderSms = document.querySelector("#send-order-sms");
+const orderConfirmation = document.querySelector("#order-confirmation");
+const orderDraftLink = document.querySelector("#order-draft-link");
+const confirmOrderButton = document.querySelector("#confirm-order");
 const formerPurchases = document.querySelector("#former-purchases");
 const formerPurchasesList = document.querySelector("#former-purchases-list");
 const formerPurchasesEmpty = document.querySelector("#former-purchases-empty");
@@ -42,6 +45,18 @@ const orderStatus = document.querySelector("#order-status");
 const cartNavCount = document.querySelector("#cart-nav-count");
 const navButtons = [...document.querySelectorAll(".section-nav button")];
 const pagePanels = [...document.querySelectorAll(".page-panel")];
+let pendingOrder = null;
+
+function isAppleMobileDevice() {
+  return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function getSmsUrl(body) {
+  const bodyParameter = `body=${encodeURIComponent(body)}`;
+  const separator = isAppleMobileDevice() ? "&" : "?";
+  return `sms:+2347011114545${separator}${bodyParameter}`;
+}
 
 function showPanel(panelId) {
   for (const panel of pagePanels) {
@@ -321,29 +336,60 @@ function savePreparedOrder(order) {
   showPanel("former-purchases");
 }
 
+function openOrderDraft(method) {
+  if (!pendingOrder) {
+    pendingOrder = prepareOrder();
+    if (!pendingOrder) return;
+
+    checkoutForm.querySelectorAll("input, textarea").forEach((field) => {
+      field.disabled = true;
+    });
+  }
+
+  const isSms = method === "sms";
+  orderDraftLink.textContent = isSms ? "Reopen SMS draft" : "Reopen checkout email";
+  orderDraftLink.target =
+    isSms && isAppleMobileDevice() ? "_self" : "_blank";
+  orderDraftLink.href = isSms
+    ? getSmsUrl(pendingOrder.body)
+    : `mailto:rtjorts@gmail.com?${new URLSearchParams({
+      subject: `Jorts order ${pendingOrder.reference}`,
+      body: pendingOrder.body
+    })}`;
+  orderConfirmation.hidden = false;
+  cartStatus.textContent =
+    isSms
+      ? "Opening an SMS draft to +234 7011114545. Review and send it, then return here to confirm."
+      : "Your email draft is opening. Send it, then return here to confirm.";
+  orderDraftLink.click();
+}
+
 checkoutForm.addEventListener("submit", (event) => {
   event.preventDefault();
-
-  const order = prepareOrder();
-  if (!order) return;
-
-  savePreparedOrder(order);
-  orderStatus.textContent = "Your checkout email draft is opening. Review and send it to place the order.";
-
-  const params = new URLSearchParams({
-    subject: `Jorts order ${order.reference}`,
-    body: order.body
-  });
-  window.location.href = `mailto:rtjorts@gmail.com?${params}`;
+  openOrderDraft("email");
 });
 
 sendOrderSms.addEventListener("click", () => {
-  const order = prepareOrder();
-  if (!order) return;
+  openOrderDraft("sms");
+});
 
-  savePreparedOrder(order);
+confirmOrderButton.addEventListener("click", () => {
+  if (!pendingOrder) return;
+
+  savePreparedOrder(pendingOrder);
+  pendingOrder = null;
+  checkoutForm.reset();
+  checkoutForm.querySelectorAll("input, textarea").forEach((field) => {
+    field.disabled = false;
+    field.removeAttribute("aria-invalid");
+    const errorElement = document.querySelector(`#${field.name}-error`);
+    if (errorElement) {
+      errorElement.textContent = "";
+    }
+  });
+  orderConfirmation.hidden = true;
+  checkoutDetails.hidden = true;
+  checkoutStart.hidden = false;
   orderStatus.textContent =
-    "Your SMS draft is opening to +234 7011114545. Review and send the message to place the order.";
-  window.location.href =
-    `sms:+2347011114545?body=${encodeURIComponent(order.body)}`;
+    "Your order request is recorded on this device and is pending until the bank transfer is verified.";
 });

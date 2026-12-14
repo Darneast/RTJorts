@@ -262,6 +262,24 @@ summary:focus-visible {
   font-size: 0.875rem;
 }
 
+.order-confirmation {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.order-confirmation[hidden] {
+  display: none;
+}
+
+.order-confirmation a {
+  color: var(--text);
+  font-weight: 700;
+}
+
 #checkout-details h3 {
   margin: 24px 0 10px;
 }
