@@ -219,6 +219,17 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
+.bank-detail {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1.6;
+}
+
+.bank-detail strong {
+  font-weight: 900;
+}
+
 #checkout-details #checkout-total {
   color: var(--text);
   font-size: 1.2rem;
