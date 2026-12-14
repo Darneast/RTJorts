@@ -235,6 +235,39 @@ textarea:focus-visible {
   font-size: 1.2rem;
 }
 
+#cart-section[hidden],
+#former-purchases[hidden] {
+  display: none;
+}
+
+.former-purchases {
+  margin-top: 36px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.former-purchases h2 {
+  margin-bottom: 12px;
+}
+
+#former-purchases-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  list-style: none;
+}
+
+#former-purchases-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#former-purchases-list li:last-child {
+  border-bottom: 0;
+}
+
 @media (max-width: 520px) {
   body {
     padding: 16px;

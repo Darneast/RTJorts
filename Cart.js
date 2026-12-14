@@ -34,12 +34,45 @@ const cartStatus = document.querySelector("#cart-status");
 const checkoutForm = document.querySelector("#checkout-form");
 const checkoutStart = document.querySelector("#checkout-start");
 const checkoutDetails = document.querySelector("#checkout-details");
+const cartSection = document.querySelector("#cart-section");
+const formerPurchases = document.querySelector("#former-purchases");
+const formerPurchasesList = document.querySelector("#former-purchases-list");
+const formerPurchasesEmpty = document.querySelector("#former-purchases-empty");
 
 const formatPrice = new Intl.NumberFormat("en-NG", {
   style: "currency",
   currency: "NGN",
   minimumFractionDigits: 2
 });
+
+const savedPurchases = localStorage.getItem("jorts-former-purchases");
+let formerPurchaseEntries = savedPurchases ? JSON.parse(savedPurchases) : [];
+
+function renderFormerPurchases() {
+  formerPurchasesList.replaceChildren();
+  formerPurchasesEmpty.hidden = formerPurchaseEntries.length > 0;
+  formerPurchases.hidden = formerPurchaseEntries.length === 0;
+
+  for (const purchase of formerPurchaseEntries) {
+    const row = document.createElement("li");
+
+    const heading = document.createElement("strong");
+    heading.textContent = `${purchase.reference} — ${formatPrice.format(purchase.total)}`;
+
+    const date = document.createElement("p");
+    date.textContent = new Date(purchase.createdAt).toLocaleString();
+
+    const items = document.createElement("p");
+    items.textContent = purchase.items
+      .map((item) => `${item.quantity} × ${item.name} (${item.size})`)
+      .join(", ");
+
+    row.append(heading, date, items);
+    formerPurchasesList.append(row);
+  }
+}
+
+renderFormerPurchases();
 
 for (const product of productCards) {
   if (product.dataset.soldOut !== "true") continue;
@@ -235,6 +268,31 @@ checkoutForm.addEventListener("submit", (event) => {
     subject: `Jorts order ${reference}`,
     body
   });
+
+  const purchaseItems = [...cart.values()].map((item) => ({
+    name: item.name,
+    size: item.size,
+    quantity: item.quantity,
+    price: item.price
+  }));
+
+  formerPurchaseEntries.unshift({
+    reference,
+    createdAt: new Date().toISOString(),
+    total,
+    items: purchaseItems
+  });
+  localStorage.setItem(
+    "jorts-former-purchases",
+    JSON.stringify(formerPurchaseEntries)
+  );
+
+  cart.clear();
+  renderCart();
+  checkoutDetails.hidden = true;
+  checkoutStart.hidden = false;
+  cartSection.hidden = true;
+  renderFormerPurchases();
 
   cartStatus.textContent = "Your email draft is opening. Send it to submit the order.";
   window.location.href = `mailto:rtjorts@gmail.com?${params}`;
