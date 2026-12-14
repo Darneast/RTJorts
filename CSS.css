@@ -251,6 +251,17 @@ summary:focus-visible {
   justify-self: start;
 }
 
+.checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.checkout-hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 #checkout-details h3 {
   margin: 24px 0 10px;
 }
@@ -305,6 +316,10 @@ summary:focus-visible {
 
 #former-purchases-list li:last-child {
   border-bottom: 0;
+}
+
+#order-status:empty {
+  display: none;
 }
 
 @media (max-width: 520px) {

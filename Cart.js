@@ -34,9 +34,11 @@ const cartStatus = document.querySelector("#cart-status");
 const checkoutForm = document.querySelector("#checkout-form");
 const checkoutStart = document.querySelector("#checkout-start");
 const checkoutDetails = document.querySelector("#checkout-details");
+const sendOrderSms = document.querySelector("#send-order-sms");
 const formerPurchases = document.querySelector("#former-purchases");
 const formerPurchasesList = document.querySelector("#former-purchases-list");
 const formerPurchasesEmpty = document.querySelector("#former-purchases-empty");
+const orderStatus = document.querySelector("#order-status");
 const cartNavCount = document.querySelector("#cart-nav-count");
 const navButtons = [...document.querySelectorAll(".section-nav button")];
 const pagePanels = [...document.querySelectorAll(".page-panel")];
@@ -247,12 +249,10 @@ checkoutForm.querySelectorAll("input, textarea").forEach((field) => {
   field.addEventListener("blur", () => validateCheckoutField(field));
 });
 
-checkoutForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
+function prepareOrder() {
   if (cart.size === 0) {
     cartStatus.textContent = "Add an item to your cart before checking out.";
-    return;
+    return null;
   }
 
   const fields = [...checkoutForm.querySelectorAll("input, textarea")];
@@ -261,7 +261,7 @@ checkoutForm.addEventListener("submit", (event) => {
   if (invalidFields.length > 0) {
     cartStatus.textContent = "Please complete the highlighted checkout fields.";
     invalidFields[0].focus();
-    return;
+    return null;
   }
 
   const formData = new FormData(checkoutForm);
@@ -291,11 +291,6 @@ checkoutForm.addEventListener("submit", (event) => {
     "I will pay by bank transfer. I understand the order is pending until payment is verified."
   ].join("\n");
 
-  const params = new URLSearchParams({
-    subject: `Jorts order ${reference}`,
-    body
-  });
-
   const purchaseItems = [...cart.values()].map((item) => ({
     name: item.name,
     size: item.size,
@@ -303,11 +298,15 @@ checkoutForm.addEventListener("submit", (event) => {
     price: item.price
   }));
 
+  return { reference, total, body, purchaseItems };
+}
+
+function savePreparedOrder(order) {
   formerPurchaseEntries.unshift({
-    reference,
+    reference: order.reference,
     createdAt: new Date().toISOString(),
-    total,
-    items: purchaseItems
+    total: order.total,
+    items: order.purchaseItems
   });
   localStorage.setItem(
     "jorts-former-purchases",
@@ -320,7 +319,31 @@ checkoutForm.addEventListener("submit", (event) => {
   checkoutStart.hidden = false;
   renderFormerPurchases();
   showPanel("former-purchases");
+}
 
-  cartStatus.textContent = "Your email draft is opening. Send it to submit the order.";
+checkoutForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const order = prepareOrder();
+  if (!order) return;
+
+  savePreparedOrder(order);
+  orderStatus.textContent = "Your checkout email draft is opening. Review and send it to place the order.";
+
+  const params = new URLSearchParams({
+    subject: `Jorts order ${order.reference}`,
+    body: order.body
+  });
   window.location.href = `mailto:rtjorts@gmail.com?${params}`;
+});
+
+sendOrderSms.addEventListener("click", () => {
+  const order = prepareOrder();
+  if (!order) return;
+
+  savePreparedOrder(order);
+  orderStatus.textContent =
+    "Your SMS draft is opening to +234 7011114545. Review and send the message to place the order.";
+  window.location.href =
+    `sms:+2347011114545?body=${encodeURIComponent(order.body)}`;
 });

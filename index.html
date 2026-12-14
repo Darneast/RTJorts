@@ -128,7 +128,11 @@
       <span id="address-error" class="field-error" role="alert"></span>
     </label>
 
-    <button type="submit">Prepare order email</button>
+    <div class="checkout-actions">
+      <button id="send-order-sms" type="button">Open SMS draft</button>
+      <button type="submit">Create checkout email</button>
+    </div>
+    <p class="checkout-hint">Review the message in your messaging app and tap send to place the order.</p>
   </form>
 
  <p>Amount due: <strong id="checkout-total">₦0.00</strong></p>
@@ -144,6 +148,7 @@
     <section id="former-purchases" class="former-purchases page-panel"
              aria-labelledby="former-purchases-heading" hidden>
       <h2 id="former-purchases-heading">Former purchases</h2>
+      <p id="order-status" aria-live="polite"></p>
       <p id="former-purchases-empty">No former purchases yet.</p>
       <ul id="former-purchases-list"></ul>
     </section>
