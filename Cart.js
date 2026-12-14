@@ -51,7 +51,6 @@ let formerPurchaseEntries = savedPurchases ? JSON.parse(savedPurchases) : [];
 function renderFormerPurchases() {
   formerPurchasesList.replaceChildren();
   formerPurchasesEmpty.hidden = formerPurchaseEntries.length > 0;
-  formerPurchases.hidden = formerPurchaseEntries.length === 0;
 
   for (const purchase of formerPurchaseEntries) {
     const row = document.createElement("li");
