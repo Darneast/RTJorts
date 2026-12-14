@@ -45,7 +45,38 @@ const orderStatus = document.querySelector("#order-status");
 const cartNavCount = document.querySelector("#cart-nav-count");
 const navButtons = [...document.querySelectorAll(".section-nav button")];
 const pagePanels = [...document.querySelectorAll(".page-panel")];
-let pendingOrder = null;
+const pendingOrderStorageKey = "jorts-pending-order";
+
+function restorePendingOrder() {
+  const savedOrder = sessionStorage.getItem(pendingOrderStorageKey);
+  if (!savedOrder) return null;
+
+  const order = JSON.parse(savedOrder);
+  if (
+    typeof order.reference !== "string" ||
+    !Number.isFinite(order.total) ||
+    !Array.isArray(order.purchaseItems)
+  ) {
+    sessionStorage.removeItem(pendingOrderStorageKey);
+    cartStatus.textContent =
+      "Your pending order could not be restored. Please prepare it again.";
+    return null;
+  }
+
+  return order;
+}
+
+let pendingOrder = restorePendingOrder();
+
+if (pendingOrder) {
+  checkoutDetails.hidden = false;
+  checkoutStart.hidden = true;
+  orderConfirmation.hidden = false;
+  orderDraftLink.hidden = true;
+  checkoutForm.querySelectorAll("input, textarea, button").forEach((field) => {
+    field.disabled = true;
+  });
+}
 
 function isAppleMobileDevice() {
   return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
@@ -81,6 +112,11 @@ document.querySelector(".site-title").addEventListener("click", () => {
 });
 
 showPanel("products-panel");
+if (pendingOrder) {
+  showPanel("cart-section");
+  cartStatus.textContent =
+    "Return here after sending your order message, then confirm below.";
+}
 
 const formatPrice = new Intl.NumberFormat("en-NG", {
   style: "currency",
@@ -341,6 +377,15 @@ function openOrderDraft(method) {
     pendingOrder = prepareOrder();
     if (!pendingOrder) return;
 
+    sessionStorage.setItem(
+      pendingOrderStorageKey,
+      JSON.stringify({
+        reference: pendingOrder.reference,
+        total: pendingOrder.total,
+        purchaseItems: pendingOrder.purchaseItems
+      })
+    );
+
     checkoutForm.querySelectorAll("input, textarea").forEach((field) => {
       field.disabled = true;
     });
@@ -374,13 +419,20 @@ sendOrderSms.addEventListener("click", () => {
 });
 
 confirmOrderButton.addEventListener("click", () => {
-  if (!pendingOrder) return;
+  if (!pendingOrder) {
+    cartStatus.textContent =
+      "Prepare an order message before confirming that it was sent.";
+    return;
+  }
 
   savePreparedOrder(pendingOrder);
+  sessionStorage.removeItem(pendingOrderStorageKey);
   pendingOrder = null;
   checkoutForm.reset();
-  checkoutForm.querySelectorAll("input, textarea").forEach((field) => {
+  checkoutForm.querySelectorAll("input, textarea, button").forEach((field) => {
     field.disabled = false;
+  });
+  checkoutForm.querySelectorAll("input, textarea").forEach((field) => {
     field.removeAttribute("aria-invalid");
     const errorElement = document.querySelector(`#${field.name}-error`);
     if (errorElement) {
@@ -388,6 +440,7 @@ confirmOrderButton.addEventListener("click", () => {
     }
   });
   orderConfirmation.hidden = true;
+  orderDraftLink.hidden = false;
   checkoutDetails.hidden = true;
   checkoutStart.hidden = false;
   orderStatus.textContent =
