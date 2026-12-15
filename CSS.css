@@ -260,10 +260,15 @@ h1 {
   color: var(--text);
 }
 
-.size-option:hover,
-.size-option[aria-pressed="true"] {
+.size-option:hover:not(:disabled),
+.size-option[aria-pressed="true"]:not(:disabled) {
   border-color: var(--accent);
   background: var(--accent);
+}
+
+.size-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .product-dialog-add {

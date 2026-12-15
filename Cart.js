@@ -11,9 +11,15 @@ const productDialogAdd = document.querySelector("#product-dialog-add");
 const sizeOptionButtons = [...productDialog.querySelectorAll(".size-option")];
 let selectedProduct = null;
 let selectedSize = "Medium";
-const getStockCount = (product) => {
-  const stockCount = Number(product.dataset.stock);
+const getSizeStockCount = (product, size) => {
+  const stockCount = Number(product.dataset[`stock${size}`]);
   return Number.isInteger(stockCount) && stockCount > 0 ? stockCount : 0;
+};
+const getStockCount = (product) => {
+  return sizes.reduce(
+    (total, size) => total + getSizeStockCount(product, size),
+    0
+  );
 };
 
 const soldOutProductIds = new Set(
@@ -176,7 +182,9 @@ for (const product of productCards) {
 
 function openProductDetails(product) {
   selectedProduct = product;
-  selectedSize = "Medium";
+  selectedSize = getSizeStockCount(product, selectedSize) > 0
+    ? selectedSize
+    : sizes.find((size) => getSizeStockCount(product, size) > 0) ?? "Medium";
 
   const image = product.querySelector(".product-icon img");
   productDialogImage.src = image.getAttribute("src");
@@ -197,6 +205,7 @@ function openProductDetails(product) {
   productDialogStatus.textContent = "";
 
   for (const button of sizeOptionButtons) {
+    button.disabled = getSizeStockCount(product, button.dataset.size) === 0;
     button.setAttribute(
       "aria-pressed",
       String(button.dataset.size === selectedSize)
@@ -251,8 +260,9 @@ productDialogAdd.addEventListener("click", () => {
     return;
   }
 
-  if (getStockCount(selectedProduct) === 0) {
-    productDialogStatus.textContent = `${selectedProduct.dataset.productName} is sold out.`;
+  if (getSizeStockCount(selectedProduct, selectedSize) === 0) {
+    productDialogStatus.textContent =
+      `${selectedProduct.dataset.productName} is sold out in size ${selectedSize}.`;
     return;
   }
 
