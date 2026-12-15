@@ -438,8 +438,9 @@ summary:focus-visible {
   color: var(--muted);
 }
 
-.bank-detail {
-  color: #ffffff;
+#checkout-details .bank-detail,
+#checkout-details .bank-detail strong {
+  color: #d00000;
   font-size: 1.25rem;
   font-weight: 900;
   line-height: 1.6;
