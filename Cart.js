@@ -1,6 +1,16 @@
 const sizes = ["Small", "Medium", "Large"];
 const productGrid = document.querySelector(".product-grid");
 const productCards = [...productGrid.querySelectorAll(".product-card")];
+const productDialog = document.querySelector("#product-dialog");
+const productDialogImage = document.querySelector("#product-dialog-image");
+const productDialogName = document.querySelector("#product-dialog-name");
+const productDialogPrice = document.querySelector("#product-dialog-price");
+const productDialogStock = document.querySelector("#product-dialog-stock");
+const productDialogStatus = document.querySelector("#product-dialog-status");
+const productDialogAdd = document.querySelector("#product-dialog-add");
+const sizeOptionButtons = [...productDialog.querySelectorAll(".size-option")];
+let selectedProduct = null;
+let selectedSize = "Medium";
 const getStockCount = (product) => {
   const stockCount = Number(product.dataset.stock);
   return Number.isInteger(stockCount) && stockCount > 0 ? stockCount : 0;
@@ -162,48 +172,92 @@ for (const product of productCards) {
 
   stockStatus.textContent = `In stock: ${stockCount}`;
   stockStatus.dataset.inStock = String(stockCount > 0);
-
-  if (stockCount > 0) continue;
-
-  const button = product.querySelector(".add-to-cart");
-  const slider = product.querySelector(".size-slider");
-
-  button.disabled = true;
-  button.textContent = "Sold out";
-  slider.disabled = true;
 }
 
-productGrid.addEventListener("input", (event) => {
-  const slider = event.target;
+function openProductDetails(product) {
+  selectedProduct = product;
+  selectedSize = "Medium";
 
-  if (!(slider instanceof HTMLInputElement) || !slider.matches(".size-slider")) {
-    return;
+  const image = product.querySelector(".product-icon img");
+  productDialogImage.src = image.getAttribute("src");
+  productDialogImage.alt = product.dataset.productName;
+  productDialogName.textContent = product.dataset.productName;
+  productDialogPrice.replaceChildren(
+    ...Array.from(
+      product.querySelector(".product-icon-price").childNodes,
+      (node) => node.cloneNode(true)
+    )
+  );
+
+  const stockCount = getStockCount(product);
+  productDialogStock.textContent = `In stock: ${stockCount}`;
+  productDialogStock.dataset.inStock = String(stockCount > 0);
+  productDialogAdd.disabled = stockCount === 0;
+  productDialogAdd.textContent = stockCount === 0 ? "Sold out" : "Add to cart";
+  productDialogStatus.textContent = "";
+
+  for (const button of sizeOptionButtons) {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.size === selectedSize)
+    );
   }
 
-  const size = sizes[Number(slider.value)] ?? "Medium";
-  const output = slider.closest(".size-picker")?.querySelector(".size-value");
-
-  if (output) {
-    output.textContent = size;
-  }
-});
+  productDialog.showModal();
+}
 
 productGrid.addEventListener("click", (event) => {
   if (!(event.target instanceof Element)) return;
 
-  const button = event.target.closest(".add-to-cart");
-  if (!button) return;
+  const icon = event.target.closest(".product-icon");
+  if (!icon) return;
 
-  const product = button.closest(".product-card");
+  openProductDetails(icon.closest(".product-card"));
+});
 
-  if (getStockCount(product) === 0) {
-    cartStatus.textContent = `${product.dataset.productName} is sold out.`;
+document.querySelector("#product-dialog-close").addEventListener("click", () => {
+  productDialog.close();
+});
+
+productDialog.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    productDialog.close();
+  }
+});
+
+productDialog.addEventListener("click", (event) => {
+  if (event.target === productDialog) {
+    productDialog.close();
+  }
+});
+
+for (const button of sizeOptionButtons) {
+  button.addEventListener("click", () => {
+    selectedSize = button.dataset.size;
+
+    for (const option of sizeOptionButtons) {
+      option.setAttribute(
+        "aria-pressed",
+        String(option === button)
+      );
+    }
+  });
+}
+
+productDialogAdd.addEventListener("click", () => {
+  if (!selectedProduct) {
+    productDialogStatus.textContent = "Select a product before adding it to your cart.";
     return;
   }
 
-  const productId = product.dataset.productId;
-  const slider = product.querySelector(".size-slider");
-  const size = sizes[Number(slider.value)] ?? "Medium";
+  if (getStockCount(selectedProduct) === 0) {
+    productDialogStatus.textContent = `${selectedProduct.dataset.productName} is sold out.`;
+    return;
+  }
+
+  const productId = selectedProduct.dataset.productId;
+  const size = selectedSize;
   const cartKey = `${productId}:${size}`;
   const existingItem = cart.get(cartKey);
 
@@ -212,16 +266,17 @@ productGrid.addEventListener("click", (event) => {
   } else {
     cart.set(cartKey, {
       productId,
-      name: product.dataset.productName,
+      name: selectedProduct.dataset.productName,
       size,
-      price: Number(product.dataset.price),
+      price: Number(selectedProduct.dataset.price),
       quantity: 1
     });
   }
 
   cartStatus.textContent =
-    `${product.dataset.productName}, size ${size}, added to cart.`;
+    `${selectedProduct.dataset.productName}, size ${size}, added to cart.`;
   renderCart();
+  productDialog.close();
   showPanel("cart-section");
 });
 

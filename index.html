@@ -28,70 +28,74 @@
       <h1 id="products-heading" class="panel-heading">Products</h1>
       <p class="shipping-note">* Shipping is free</p>
       <section class="product-grid" aria-labelledby="products-heading">
-      <article class="product-card" data-product-id="classic-blue"
-               data-product-name="Classic Blue Jorts" data-price="25000"
-               data-stock="0">
-        <img src="images/classic-blue.jpg" alt="Classic blue denim jorts">
-        <h2>Classic Blue Jorts</h2>
-        <p><del>₦30,000.00</del> <strong>₦27,000.00</strong></p>
-        <p class="stock-status" aria-live="polite"></p>
-        <div class="size-picker">
-  <div class="size-heading">
-    <label for="size-classic-blue">Size</label>
-    <output class="size-value" aria-live="polite">Medium</output>
-  </div>
-  <input id="size-classic-blue" class="size-slider"
-         type="range" min="0" max="2" step="1" value="1">
-  <div class="size-labels" aria-hidden="true">
-    <span>Small</span><span>Medium</span><span>Large</span>
-  </div>
-</div>
-        <button class="add-to-cart" type="button">Add to cart</button>
-      </article>
+        <article class="product-card" data-product-id="classic-blue"
+                 data-product-name="Classic Blue Jorts" data-price="25000"
+                 data-stock="0">
+          <button class="product-icon" type="button" aria-haspopup="dialog">
+            <img src="images/classic-blue.jpg" alt="">
+            <span class="product-icon-name">Classic Blue Jorts</span>
+            <span class="product-icon-price">
+              <del>₦30,000.00</del> <strong>₦27,000.00</strong>
+            </span>
+            <span class="stock-status" aria-live="polite"></span>
+          </button>
+        </article>
 
-      <article class="product-card" data-product-id="black-denim"
-               data-product-name="Black Denim Jorts" data-price="25500"
-               data-stock="0">
-        <img src="images/black-denim.jpg" alt="Black denim jorts">
-        <h2>Black Denim Jorts</h2>
-        <p><del>₦32,500.00</del> <strong>₦27,500.00</strong></p>
-        <p class="stock-status" aria-live="polite"></p>
-        <div class="size-picker">
-  <div class="size-heading">
-    <label for="size-black-denim">Size</label>
-    <output class="size-value" aria-live="polite">Medium</output>
-  </div>
-  <input id="size-black-denim" class="size-slider"
-         type="range" min="0" max="2" step="1" value="1">
-  <div class="size-labels" aria-hidden="true">
-    <span>Small</span><span>Medium</span><span>Large</span>
-  </div>
-</div>
-        <button class="add-to-cart" type="button">Add to cart</button>
-      </article>
+        <article class="product-card" data-product-id="black-denim"
+                 data-product-name="Black Denim Jorts" data-price="25500"
+                 data-stock="0">
+          <button class="product-icon" type="button" aria-haspopup="dialog">
+            <img src="images/black-denim.jpg" alt="">
+            <span class="product-icon-name">Black Denim Jorts</span>
+            <span class="product-icon-price">
+              <del>₦32,500.00</del> <strong>₦27,500.00</strong>
+            </span>
+            <span class="stock-status" aria-live="polite"></span>
+          </button>
+        </article>
 
-      <article class="product-card" data-product-id="Jogger Jorts"
-               data-product-name="Jogger Jorts" data-price="20000"
-               data-stock="0">
-        <img src="images/jogger.jpg" alt="Jogger jorts">
-        <h2>Jogger Jorts</h2>
-        <p><del>₦25,000.00</del> <strong>₦20,000.00</strong></p>
-        <p class="stock-status" aria-live="polite"></p>
-        <div class="size-picker">
-  <div class="size-heading">
-    <label for="size-jogger">Size</label>
-    <output class="size-value" aria-live="polite">Medium</output>
-  </div>
-  <input id="size-jogger" class="size-slider"
-         type="range" min="0" max="2" step="1" value="1">
-  <div class="size-labels" aria-hidden="true">
-    <span>Small</span><span>Medium</span><span>Large</span>
-  </div>
-</div>
-        <button class="add-to-cart" type="button">Add to cart</button>
-      </article>
+        <article class="product-card" data-product-id="Jogger Jorts"
+                 data-product-name="Jogger Jorts" data-price="20000"
+                 data-stock="0">
+          <button class="product-icon" type="button" aria-haspopup="dialog">
+            <img src="images/jogger.jpg" alt="">
+            <span class="product-icon-name">Jogger Jorts</span>
+            <span class="product-icon-price">
+              <del>₦25,000.00</del> <strong>₦20,000.00</strong>
+            </span>
+            <span class="stock-status" aria-live="polite"></span>
+          </button>
+        </article>
       </section>
     </section>
+
+    <dialog id="product-dialog" class="product-dialog"
+            aria-labelledby="product-dialog-name">
+      <div class="product-detail">
+        <button id="product-dialog-close" class="product-dialog-close"
+                type="button" aria-label="Close product details">×</button>
+        <img id="product-dialog-image" class="product-detail-image" src="" alt="">
+        <div class="product-detail-info">
+          <h2 id="product-dialog-name"></h2>
+          <div id="product-dialog-price" class="product-icon-price"></div>
+          <p id="product-dialog-stock" class="stock-status"></p>
+          <fieldset class="size-options">
+            <legend>Choose a size</legend>
+            <div class="size-option-buttons">
+              <button class="size-option" type="button" data-size="Small"
+                      aria-pressed="false">Small</button>
+              <button class="size-option" type="button" data-size="Medium"
+                      aria-pressed="true">Medium</button>
+              <button class="size-option" type="button" data-size="Large"
+                      aria-pressed="false">Large</button>
+            </div>
+          </fieldset>
+          <button id="product-dialog-add" class="product-dialog-add"
+                  type="button">Add to cart</button>
+          <p id="product-dialog-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </dialog>
 
     <section id="cart-section" class="cart page-panel" aria-labelledby="cart-heading" hidden>
       <h2 id="cart-heading">Your Cart (<span id="cart-count">0</span>)</h2>
